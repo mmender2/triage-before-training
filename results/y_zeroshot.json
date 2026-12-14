@@ -1,0 +1,211 @@
+{
+  "auroc": {
+    "test_0shot": 0.8973024436686675,
+    "test_8shot": 0.9450756373637901,
+    "val_0shot": 0.8853828585166397,
+    "c2015_0shot": 0.8822008204030541,
+    "c2015_8shot": 0.9355270197966684
+  },
+  "primary": {
+    "Y1_0shot_minus_8shot_test": {
+      "point": -0.04777319369512256,
+      "lo": -0.07615113098810466,
+      "hi": -0.020957129917033353,
+      "boot_p": 0.0,
+      "auroc_a": 0.8973024436686675,
+      "auroc_b": 0.9450756373637901,
+      "status": "different"
+    },
+    "Y2_0shot_minus_8shot_c2015": {
+      "point": -0.05332619939361427,
+      "lo": -0.08589944910066709,
+      "hi": -0.024644878291483242,
+      "boot_p": 0.0,
+      "auroc_a": 0.8822008204030541,
+      "auroc_b": 0.9355270197966684,
+      "status": "different"
+    },
+    "Y3_0shot_minus_dsp_xgb_full_test": {
+      "point": -0.01159420289855051,
+      "lo": -0.05214372890235641,
+      "hi": 0.027049468151750425,
+      "boot_p": 0.58,
+      "auroc_a": 0.8973024436686675,
+      "auroc_b": 0.908896646567218,
+      "status": "inconclusive"
+    }
+  },
+  "holm": {
+    "Y1_0shot_minus_8shot_test": 0.0,
+    "Y2_0shot_minus_8shot_c2015": 0.0,
+    "Y3_0shot_minus_dsp_xgb_full_test": 0.58
+  },
+  "secondary": {
+    "budgets": {
+      "50": {
+        "ans0_lr": 0.8908621601607865,
+        "ans8_lr": 0.9289749285940877,
+        "cnn": 0.7355167671638558,
+        "ans0_lr_minus_cnn": {
+          "point": 0.15534539299693062,
+          "lo": 0.12066347569268944,
+          "hi": 0.19075242676618415,
+          "boot_p": 0.0,
+          "auroc_a": 0.8908621601607865,
+          "auroc_b": 0.7355167671638558,
+          "status": "different"
+        },
+        "ans0_lr_minus_ans8_lr": {
+          "point": -0.03811276843330118,
+          "lo": -0.05923898000138849,
+          "hi": -0.018363639740839377,
+          "boot_p": 0.0,
+          "auroc_a": 0.8908621601607865,
+          "auroc_b": 0.9289749285940877,
+          "status": "different"
+        }
+      },
+      "100": {
+        "ans0_lr": 0.9074452554744432,
+        "ans8_lr": 0.9354490637892638,
+        "cnn": 0.7809330371310615,
+        "ans0_lr_minus_cnn": {
+          "point": 0.12651221834338183,
+          "lo": 0.09687271282742585,
+          "hi": 0.15789103896809945,
+          "boot_p": 0.0,
+          "auroc_a": 0.9074452554744432,
+          "auroc_b": 0.7809330371310615,
+          "status": "different"
+        },
+        "ans0_lr_minus_ans8_lr": {
+          "point": -0.02800380831482039,
+          "lo": -0.04673299122422669,
+          "hi": -0.010690693370695989,
+          "boot_p": 0.001,
+          "auroc_a": 0.9074452554744432,
+          "auroc_b": 0.9354490637892638,
+          "status": "different"
+        }
+      },
+      "250": {
+        "ans0_lr": 0.9280270813498266,
+        "ans8_lr": 0.9431376282661492,
+        "cnn": 0.8793695123241209,
+        "ans0_lr_minus_cnn": {
+          "point": 0.048657569025705616,
+          "lo": 0.020817185589570242,
+          "hi": 0.07949198019165138,
+          "boot_p": 0.0,
+          "auroc_a": 0.9280270813498266,
+          "auroc_b": 0.8793695123241209,
+          "status": "different"
+        },
+        "ans0_lr_minus_ans8_lr": {
+          "point": -0.015110546916322697,
+          "lo": -0.035171337647387474,
+          "hi": 0.0030276996644651917,
+          "boot_p": 0.103,
+          "auroc_a": 0.9280270813498266,
+          "auroc_b": 0.9431376282661492,
+          "status": "inconclusive"
+        }
+      },
+      "1000": {
+        "ans0_lr": 0.940861102295558,
+        "ans8_lr": 0.9483296308050256,
+        "cnn": 0.9418174124616427,
+        "ans0_lr_minus_cnn": {
+          "point": -0.0009563101660847284,
+          "lo": -0.023700231596883028,
+          "hi": 0.02263306944446066,
+          "boot_p": 0.929,
+          "auroc_a": 0.940861102295558,
+          "auroc_b": 0.9418174124616427,
+          "status": "equivalent"
+        },
+        "ans0_lr_minus_ans8_lr": {
+          "point": -0.007468528509467753,
+          "lo": -0.02586242488370415,
+          "hi": 0.009614305611257336,
+          "boot_p": 0.363,
+          "auroc_a": 0.940861102295558,
+          "auroc_b": 0.9483296308050256,
+          "status": "equivalent"
+        }
+      },
+      "4052": {
+        "ans0_lr": 0.9439119856130233,
+        "ans8_lr": 0.9500264466306896,
+        "cnn": 0.9720935152861425,
+        "ans0_lr_minus_cnn": {
+          "point": -0.028181529673119265,
+          "lo": -0.0502883569098454,
+          "hi": -0.007354635171057571,
+          "boot_p": 0.008,
+          "auroc_a": 0.9439119856130233,
+          "auroc_b": 0.9720935152861425,
+          "status": "different"
+        },
+        "ans0_lr_minus_ans8_lr": {
+          "point": -0.006114461017666328,
+          "lo": -0.025022252274403543,
+          "hi": 0.011778714589080056,
+          "boot_p": 0.487,
+          "auroc_a": 0.9439119856130233,
+          "auroc_b": 0.9500264466306896,
+          "status": "equivalent"
+        }
+      }
+    },
+    "operating_points_0shot": {
+      "threshold_max_val_score": 0.2653726891045931,
+      "at_max_val_score": {
+        "tpr": 0.7372262773722628,
+        "tnr": 0.8782608695652174,
+        "ppv": 0.7062937062937062,
+        "score": 64.53674121405751
+      },
+      "threshold_val_tpr95": 0.1514075346330185,
+      "at_val_tpr95": {
+        "tpr": 0.9635036496350365,
+        "tnr": 0.5130434782608696,
+        "ppv": 0.44,
+        "score": 61.55378486055777,
+        "tnr_ci": [
+          0.4378651059085842,
+          0.5857341851696689
+        ],
+        "tpr_ci": [
+          0.9333231707317073,
+          0.9913062218890555
+        ]
+      }
+    },
+    "question_auroc_test_0shot": {
+      "DIRECT": 0.8973024436686675,
+      "Is there a run of five or more consecutive wide, bizarre QRS complexes?": 0.8851581508515725,
+      "Is the rate during the most suspicious ECG segment above 100 beats per minute?": 0.8688458690362759,
+      "Does the suspicious wide-complex segment appear in every ECG lead at the same time?": 0.7228604675764233,
+      "Is the ECG dominated by noise or motion artifact?": 0.21688352903839828,
+      "Is any ECG lead flat, saturated, clipped, or disconnected?": 0.3139743996614799,
+      "Do the ECG leads disagree with each other about what the heart is doing?": 0.37052787474875315,
+      "Are the QRS complexes narrow throughout the strip?": 0.14350999682640284,
+      "Are the QRS complexes wide throughout, including the baseline rhythm, as in bundle branch block?": 0.4917380725695496,
+      "Are pacemaker spikes visible?": 0.5817200888606732,
+      "Is the underlying rhythm irregularly irregular, as in atrial fibrillation?": 0.6164815402517656,
+      "Is a PLETH or ABP waveform shown?": 0.5336295355971594,
+      "Do PLETH or ABP pulses continue regularly through the most suspicious ECG segment?": 0.28807785888077564,
+      "Do the PLETH or ABP pulses shrink or disappear during the most suspicious ECG segment?": 0.7413942663704569,
+      "Does the pulse rate in PLETH or ABP match the ECG rate during the suspicious segment?": 0.7047709721781373,
+      "Is the PLETH or ABP waveform itself noisy or unreadable?": 0.5026552417221994,
+      "Is the most suspicious ECG segment within the last 3 seconds before the alarm?": 0.5187559504919019,
+      "Is there a sudden baseline jump or burst of high-frequency noise that could mimic wide beats?": 0.21180577594414252,
+      "Are there isolated premature ventricular beats but no sustained run?": 0.4390140696075275,
+      "Does any ECG segment look like a sine wave or ventricular flutter?": 0.7734264254733869,
+      "Would an experienced ICU nurse call this a true VT alarm?": 0.894150005289317
+    },
+    "input_tokens_per_call": 2592.4093109869646,
+    "dollars_per_1000": 0.25924093109869645
+  }
+}

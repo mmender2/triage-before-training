@@ -1,0 +1,61 @@
+{
+  "dsp_cv_lr": 0.765456585326762,
+  "low": {
+    "direct_auroc": 0.9051368353568137,
+    "per_question_oriented": {
+      "DIRECT": 0.9051368353568137,
+      "Is there a run of five or more consecutive wide, bizarre QRS complexes?": 0.8786512802019473,
+      "Is the rate during the most suspicious ECG segment above 100 beats per minute?": 0.8232359658612813,
+      "Does the suspicious wide-complex segment appear in every ECG lead at the same time?": 0.7629923468365589,
+      "Is the ECG dominated by noise or motion artifact?": -0.8133589774411989,
+      "Is any ECG lead flat, saturated, clipped, or disconnected?": -0.6932323596586127,
+      "Do the ECG leads disagree with each other about what the heart is doing?": -0.6412028689345675,
+      "Are the QRS complexes narrow throughout the strip?": -0.8380213968025003,
+      "Are the QRS complexes wide throughout, including the baseline rhythm, as in bundle branch block?": -0.5960852666586529,
+      "Are pacemaker spikes visible?": 0.6522819249108467,
+      "Is the underlying rhythm irregularly irregular, as in atrial fibrillation?": -0.6247545778739432,
+      "Is a PLETH or ABP waveform shown?": -0.5003405858075891,
+      "Do PLETH or ABP pulses continue regularly through the most suspicious ECG segment?": -0.7856513202708659,
+      "Do the PLETH or ABP pulses shrink or disappear during the most suspicious ECG segment?": 0.7603678326721963,
+      "Does the pulse rate in PLETH or ABP match the ECG rate during the suspicious segment?": 0.5908162038706575,
+      "Is the PLETH or ABP waveform itself noisy or unreadable?": 0.5259646592138478,
+      "Is the most suspicious ECG segment within the last 3 seconds before the alarm?": 0.7341026565692992,
+      "Is there a sudden baseline jump or burst of high-frequency noise that could mimic wide beats?": -0.7386104099050367,
+      "Are there isolated premature ventricular beats but no sustained run?": -0.6477140681972994,
+      "Does any ECG segment look like a sine wave or ventricular flutter?": 0.5549344873181873,
+      "Would an experienced ICU nurse call this a true VT alarm?": 0.8934968145209761
+    },
+    "answers_cv_lr": 0.9179188203710381,
+    "answers_plus_dsp_cv_lr": 0.8857835477020475,
+    "tokens_per_call": 4019.909090909091
+  },
+  "high": {
+    "direct_auroc": 0.91723764875586,
+    "per_question_oriented": {
+      "DIRECT": 0.91723764875586,
+      "Is there a run of five or more consecutive wide, bizarre QRS complexes?": 0.9000080137837079,
+      "Is the rate during the most suspicious ECG segment above 100 beats per minute?": 0.8465160075329566,
+      "Does the suspicious wide-complex segment appear in every ECG lead at the same time?": 0.7788396041190849,
+      "Is the ECG dominated by noise or motion artifact?": -0.8475377649557239,
+      "Is any ECG lead flat, saturated, clipped, or disconnected?": -0.6731177625515887,
+      "Do the ECG leads disagree with each other about what the heart is doing?": -0.7447409544416397,
+      "Are the QRS complexes narrow throughout the strip?": -0.894238089513964,
+      "Are the QRS complexes wide throughout, including the baseline rhythm, as in bundle branch block?": -0.6748607605080739,
+      "Are pacemaker spikes visible?": 0.6029170172697039,
+      "Is the underlying rhythm irregularly irregular, as in atrial fibrillation?": -0.6414633169050767,
+      "Is a PLETH or ABP waveform shown?": 0.5267660375846456,
+      "Do PLETH or ABP pulses continue regularly through the most suspicious ECG segment?": -0.7980326160996914,
+      "Do the PLETH or ABP pulses shrink or disappear during the most suspicious ECG segment?": 0.748888087510518,
+      "Does the pulse rate in PLETH or ABP match the ECG rate during the suspicious segment?": 0.5161277397123052,
+      "Is the PLETH or ABP waveform itself noisy or unreadable?": 0.537023680730857,
+      "Is the most suspicious ECG segment within the last 3 seconds before the alarm?": 0.6213687542573225,
+      "Is there a sudden baseline jump or burst of high-frequency noise that could mimic wide beats?": -0.7837079777216813,
+      "Are there isolated premature ventricular beats but no sustained run?": -0.726970389069199,
+      "Does any ECG segment look like a sine wave or ventricular flutter?": 0.5996714348679729,
+      "Would an experienced ICU nurse call this a true VT alarm?": 0.9123091717754538
+    },
+    "answers_cv_lr": 0.9292783587770966,
+    "answers_plus_dsp_cv_lr": 0.9123492406939937,
+    "tokens_per_call": 11413.355555555556
+  }
+}

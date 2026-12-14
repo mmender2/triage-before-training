@@ -1,0 +1,417 @@
+{
+  "n_pool": 4052,
+  "n_test": 482,
+  "test_records": 226,
+  "test_true": 137,
+  "auroc_test": {
+    "DEC0": 0.9450756373637901,
+    "ans_lr_50": 0.9289749285940877,
+    "dsp_xgb_50": 0.6348926266793546,
+    "ans_dsp_xgb_50": 0.9121633343911892,
+    "cnn_50": 0.7355167671638558,
+    "combo_50": 0.9282809690045392,
+    "ans_lr_100": 0.9354490637892638,
+    "dsp_xgb_100": 0.7241299058499873,
+    "ans_dsp_xgb_100": 0.9266814767798488,
+    "cnn_100": 0.7809330371310615,
+    "combo_100": 0.9324870411509479,
+    "ans_lr_250": 0.9431376282661492,
+    "dsp_xgb_250": 0.7994837617687425,
+    "ans_dsp_xgb_250": 0.9448640643181963,
+    "cnn_250": 0.8793695123241209,
+    "combo_250": 0.9439035226911994,
+    "ans_lr_1000": 0.9483296308050256,
+    "dsp_xgb_1000": 0.86525335872209,
+    "ans_dsp_xgb_1000": 0.959691103353423,
+    "cnn_1000": 0.9418174124616427,
+    "combo_1000": 0.9587220988046024,
+    "ans_lr_4052": 0.9500264466306896,
+    "dsp_xgb_4052": 0.908896646567218,
+    "ans_dsp_xgb_4052": 0.9706548185761035,
+    "cnn_4052": 0.9720935152861425,
+    "combo_4052": 0.9707182904897818
+  },
+  "auroc_val": {
+    "DEC0": 0.9172376487558508,
+    "ans_lr_50": 0.8994951316263883,
+    "dsp_xgb_50": 0.673117762551582,
+    "ans_dsp_xgb_50": 0.8995712625716141,
+    "cnn_50": 0.6812497495692523,
+    "combo_50": 0.9011139159353998,
+    "ans_lr_100": 0.9143727210802488,
+    "dsp_xgb_100": 0.7593100132227356,
+    "ans_dsp_xgb_100": 0.913615418519845,
+    "cnn_100": 0.7438313899907767,
+    "combo_100": 0.9181712545578303,
+    "ans_lr_250": 0.9299314821492874,
+    "dsp_xgb_250": 0.8161958568738147,
+    "ans_dsp_xgb_250": 0.932255479424601,
+    "cnn_250": 0.8674960932804335,
+    "combo_250": 0.9383259205833939,
+    "ans_lr_1000": 0.9379011900468711,
+    "dsp_xgb_1000": 0.8631406018351477,
+    "ans_dsp_xgb_1000": 0.9465280282085091,
+    "cnn_1000": 0.937913210722433,
+    "combo_1000": 0.955876106903865,
+    "ans_lr_4052": 0.9391954161157097,
+    "dsp_xgb_4052": 0.8818167247665897,
+    "ans_dsp_xgb_4052": 0.9599110470008319,
+    "cnn_4052": 0.9643787314180294,
+    "combo_4052": 0.9652001442480971
+  },
+  "primary": {
+    "W1_dec0_minus_dsp_xgb_full": {
+      "point": 0.03617899079657205,
+      "lo": -0.0002295763751503721,
+      "hi": 0.07317323034952151,
+      "boot_p": 0.051,
+      "auroc_a": 0.9450756373637901,
+      "auroc_b": 0.908896646567218,
+      "status": "inconclusive"
+    },
+    "W2_ans_lr_minus_cnn_100": {
+      "point": 0.15451602665820222,
+      "lo": 0.1277557636558653,
+      "hi": 0.1822794768085303,
+      "boot_p": 0.0,
+      "auroc_a": 0.9354490637892638,
+      "auroc_b": 0.7809330371310615,
+      "status": "different"
+    },
+    "W3_combo_minus_cnn_full": {
+      "point": -0.0013752247963607633,
+      "lo": -0.008107429571130956,
+      "hi": 0.005446957221205274,
+      "boot_p": 0.709,
+      "auroc_a": 0.9707182904897818,
+      "auroc_b": 0.9720935152861425,
+      "status": "equivalent"
+    }
+  },
+  "holm": {
+    "W2_ans_lr_minus_cnn_100": 0.0,
+    "W1_dec0_minus_dsp_xgb_full": 0.102,
+    "W3_combo_minus_cnn_full": 0.709
+  },
+  "secondary": {
+    "ans_lr_minus_cnn_50": {
+      "point": 0.1934581614302318,
+      "lo": 0.16105115685478233,
+      "hi": 0.2281843551584854,
+      "boot_p": 0.0,
+      "auroc_a": 0.9289749285940877,
+      "auroc_b": 0.7355167671638558,
+      "status": "different"
+    },
+    "dec0_minus_cnn_50": {
+      "point": 0.20955887019993424,
+      "lo": 0.17875832080526172,
+      "hi": 0.2414608185580756,
+      "boot_p": 0.0,
+      "auroc_a": 0.9450756373637901,
+      "auroc_b": 0.7355167671638558,
+      "status": "different"
+    },
+    "combo_minus_cnn_50": {
+      "point": 0.1927642018406835,
+      "lo": 0.16268554654005446,
+      "hi": 0.22466936972133794,
+      "boot_p": 0.0,
+      "auroc_a": 0.9282809690045392,
+      "auroc_b": 0.7355167671638558,
+      "status": "different"
+    },
+    "ans_lr_minus_cnn_100": {
+      "point": 0.15451602665820222,
+      "lo": 0.1277557636558653,
+      "hi": 0.1822794768085303,
+      "boot_p": 0.0,
+      "auroc_a": 0.9354490637892638,
+      "auroc_b": 0.7809330371310615,
+      "status": "different"
+    },
+    "dec0_minus_cnn_100": {
+      "point": 0.16414260023272859,
+      "lo": 0.13664762549651846,
+      "hi": 0.19410568946876794,
+      "boot_p": 0.0,
+      "auroc_a": 0.9450756373637901,
+      "auroc_b": 0.7809330371310615,
+      "status": "different"
+    },
+    "combo_minus_cnn_100": {
+      "point": 0.15155400401988636,
+      "lo": 0.12714217084579274,
+      "hi": 0.17747266542821044,
+      "boot_p": 0.0,
+      "auroc_a": 0.9324870411509479,
+      "auroc_b": 0.7809330371310615,
+      "status": "different"
+    },
+    "ans_lr_minus_cnn_250": {
+      "point": 0.06376811594202832,
+      "lo": 0.03762065759154876,
+      "hi": 0.0923991459537051,
+      "boot_p": 0.0,
+      "auroc_a": 0.9431376282661492,
+      "auroc_b": 0.8793695123241209,
+      "status": "different"
+    },
+    "dec0_minus_cnn_250": {
+      "point": 0.06570612503966915,
+      "lo": 0.038463484439639865,
+      "hi": 0.09650351127725042,
+      "boot_p": 0.0,
+      "auroc_a": 0.9450756373637901,
+      "auroc_b": 0.8793695123241209,
+      "status": "different"
+    },
+    "combo_minus_cnn_250": {
+      "point": 0.06453401036707855,
+      "lo": 0.04460728255586978,
+      "hi": 0.08698599869892219,
+      "boot_p": 0.0,
+      "auroc_a": 0.9439035226911994,
+      "auroc_b": 0.8793695123241209,
+      "status": "different"
+    },
+    "ans_lr_minus_cnn_1000": {
+      "point": 0.006512218343383025,
+      "lo": -0.010085579260165208,
+      "hi": 0.02439300417628387,
+      "boot_p": 0.465,
+      "auroc_a": 0.9483296308050256,
+      "auroc_b": 0.9418174124616427,
+      "status": "equivalent"
+    },
+    "dec0_minus_cnn_1000": {
+      "point": 0.003258224902147355,
+      "lo": -0.014897143092440442,
+      "hi": 0.023477742958866,
+      "boot_p": 0.752,
+      "auroc_a": 0.9450756373637901,
+      "auroc_b": 0.9418174124616427,
+      "status": "equivalent"
+    },
+    "combo_minus_cnn_1000": {
+      "point": 0.016904686342959652,
+      "lo": 0.007717366060149833,
+      "hi": 0.027626255709903805,
+      "boot_p": 0.0,
+      "auroc_a": 0.9587220988046024,
+      "auroc_b": 0.9418174124616427,
+      "status": "equivalent"
+    },
+    "ans_lr_minus_cnn_4052": {
+      "point": -0.022067068655452937,
+      "lo": -0.03960205968920282,
+      "hi": -0.00533805484036871,
+      "boot_p": 0.004,
+      "auroc_a": 0.9500264466306896,
+      "auroc_b": 0.9720935152861425,
+      "status": "different"
+    },
+    "dec0_minus_cnn_4052": {
+      "point": -0.02701787792235244,
+      "lo": -0.04523517189630557,
+      "hi": -0.009516602728406062,
+      "boot_p": 0.001,
+      "auroc_a": 0.9450756373637901,
+      "auroc_b": 0.9720935152861425,
+      "status": "different"
+    },
+    "combo_minus_cnn_4052": {
+      "point": -0.0013752247963607633,
+      "lo": -0.008107429571130956,
+      "hi": 0.005446957221205274,
+      "boot_p": 0.709,
+      "auroc_a": 0.9707182904897818,
+      "auroc_b": 0.9720935152861425,
+      "status": "equivalent"
+    },
+    "ans_dsp_xgb_minus_cnn_full": {
+      "point": -0.0014386967100390446,
+      "lo": -0.012655825704910565,
+      "hi": 0.009025223834494226,
+      "boot_p": 0.819,
+      "auroc_a": 0.9706548185761035,
+      "auroc_b": 0.9720935152861425,
+      "status": "equivalent"
+    },
+    "operating_points": {
+      "DEC0": {
+        "threshold_max_val_score": 0.33339077844461906,
+        "at_max_val_score": {
+          "tpr": 0.9343065693430657,
+          "tnr": 0.8,
+          "ppv": 0.649746192893401,
+          "score": 77.99227799227799
+        },
+        "threshold_val_tpr95": 0.21556974736824971,
+        "at_val_tpr95": {
+          "tpr": 0.9854014598540146,
+          "tnr": 0.5652173913043478,
+          "ppv": 0.47368421052631576,
+          "score": 67.34693877551021,
+          "tnr_ci": [
+            0.4891164596273292,
+            0.640671925527487
+          ],
+          "tpr_ci": [
+            0.9640271566530559,
+            1.0
+          ]
+        }
+      },
+      "ans_lr_4052": {
+        "threshold_max_val_score": 0.26429167926129316,
+        "at_max_val_score": {
+          "tpr": 0.9197080291970803,
+          "tnr": 0.855072463768116,
+          "ppv": 0.7159090909090909,
+          "score": 80.03802281368822
+        },
+        "threshold_val_tpr95": 0.09347879776949466,
+        "at_val_tpr95": {
+          "tpr": 0.9781021897810219,
+          "tnr": 0.7130434782608696,
+          "ppv": 0.575107296137339,
+          "score": 76.92307692307692,
+          "tnr_ci": [
+            0.6562408088235294,
+            0.7703939368029034
+          ],
+          "tpr_ci": [
+            0.95,
+            1.0
+          ]
+        }
+      },
+      "dsp_xgb_4052": {
+        "threshold_max_val_score": 0.3110074996948242,
+        "at_max_val_score": {
+          "tpr": 0.8175182481751825,
+          "tnr": 0.8202898550724638,
+          "ppv": 0.6436781609195402,
+          "score": 67.86941580756013
+        },
+        "threshold_val_tpr95": 0.06662231683731079,
+        "at_val_tpr95": {
+          "tpr": 0.9854014598540146,
+          "tnr": 0.5362318840579711,
+          "ppv": 0.4576271186440678,
+          "score": 65.3061224489796,
+          "tnr_ci": [
+            0.4730492503365362,
+            0.6022727272727273
+          ],
+          "tpr_ci": [
+            0.960774606872452,
+            1.0
+          ]
+        }
+      },
+      "ans_dsp_xgb_4052": {
+        "threshold_max_val_score": 0.17657017707824707,
+        "at_max_val_score": {
+          "tpr": 0.9562043795620438,
+          "tnr": 0.863768115942029,
+          "ppv": 0.7359550561797753,
+          "score": 84.78260869565217
+        },
+        "threshold_val_tpr95": 0.09643388539552689,
+        "at_val_tpr95": {
+          "tpr": 0.9854014598540146,
+          "tnr": 0.7971014492753623,
+          "ppv": 0.6585365853658537,
+          "score": 83.6734693877551,
+          "tnr_ci": [
+            0.7427819625870465,
+            0.847646822364441
+          ],
+          "tpr_ci": [
+            0.9640271566530559,
+            1.0
+          ]
+        }
+      },
+      "cnn_4052": {
+        "threshold_max_val_score": 0.35944414138793945,
+        "at_max_val_score": {
+          "tpr": 0.9416058394160584,
+          "tnr": 0.9188405797101449,
+          "ppv": 0.821656050955414,
+          "score": 86.7704280155642
+        },
+        "threshold_val_tpr95": 0.1620045304298401,
+        "at_val_tpr95": {
+          "tpr": 0.9854014598540146,
+          "tnr": 0.8289855072463768,
+          "ppv": 0.6958762886597938,
+          "score": 85.91836734693878,
+          "tnr_ci": [
+            0.7696574594257178,
+            0.8815028901734104
+          ],
+          "tpr_ci": [
+            0.9640271566530559,
+            1.0
+          ]
+        }
+      },
+      "combo_4052": {
+        "threshold_max_val_score": 0.28094822113511353,
+        "at_max_val_score": {
+          "tpr": 0.9708029197080292,
+          "tnr": 0.8695652173913043,
+          "ppv": 0.7471910112359551,
+          "score": 86.94779116465864
+        },
+        "threshold_val_tpr95": 0.319947051804207,
+        "at_val_tpr95": {
+          "tpr": 0.9562043795620438,
+          "tnr": 0.8840579710144928,
+          "ppv": 0.7660818713450293,
+          "score": 86.16600790513834,
+          "tnr_ci": [
+            0.8352916529740388,
+            0.927027027027027
+          ],
+          "tpr_ci": [
+            0.9114990722238081,
+            0.9912280701754386
+          ]
+        }
+      }
+    },
+    "question_auroc_test": {
+      "DIRECT": 0.9450756373637901,
+      "Is there a run of five or more consecutive wide, bizarre QRS complexes?": 0.9234528721040844,
+      "Is the rate during the most suspicious ECG segment above 100 beats per minute?": 0.9019147360626163,
+      "Does the suspicious wide-complex segment appear in every ECG lead at the same time?": 0.7559928065164421,
+      "Is the ECG dominated by noise or motion artifact?": 0.14071723262456218,
+      "Is any ECG lead flat, saturated, clipped, or disconnected?": 0.31949645615148303,
+      "Do the ECG leads disagree with each other about what the heart is doing?": 0.2680418914630249,
+      "Are the QRS complexes narrow throughout the strip?": 0.10834655664868183,
+      "Are the QRS complexes wide throughout, including the baseline rhythm, as in bundle branch block?": 0.303797736168409,
+      "Are pacemaker spikes visible?": 0.5731090659049978,
+      "Is the underlying rhythm irregularly irregular, as in atrial fibrillation?": 0.40844176451919606,
+      "Is a PLETH or ABP waveform shown?": 0.4741351951761296,
+      "Do PLETH or ABP pulses continue regularly through the most suspicious ECG segment?": 0.22792764201840449,
+      "Do the PLETH or ABP pulses shrink or disappear during the most suspicious ECG segment?": 0.7450544800592329,
+      "Does the pulse rate in PLETH or ABP match the ECG rate during the suspicious segment?": 0.6181529673119581,
+      "Is the PLETH or ABP waveform itself noisy or unreadable?": 0.49626573574526095,
+      "Is the most suspicious ECG segment within the last 3 seconds before the alarm?": 0.5109277478049243,
+      "Is there a sudden baseline jump or burst of high-frequency noise that could mimic wide beats?": 0.17715011107584708,
+      "Are there isolated premature ventricular beats but no sustained run?": 0.27650481328678445,
+      "Does any ECG segment look like a sine wave or ventricular flutter?": 0.6271871363588215,
+      "Would an experienced ICU nurse call this a true VT alarm?": 0.9431503226488849
+    },
+    "published_reference": {
+      "rule_based_score": 67.32,
+      "cnn_auroc": 0.936,
+      "fcn_auroc": 0.949,
+      "fcn_score": 80.08
+    }
+  }
+}

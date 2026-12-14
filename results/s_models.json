@@ -1,0 +1,194 @@
+{
+  "decision_model": {
+    "8shot": {
+      "point": 0.9450756373637901,
+      "lo": 0.9197790368701284,
+      "hi": 0.9667649603353082
+    },
+    "0shot": {
+      "point": 0.8973024436686675,
+      "lo": 0.8595094770094691,
+      "hi": 0.9346084748308229
+    }
+  },
+  "models": {
+    "gemini-4-hydrogen|8shot": {
+      "point": 0.9660531048344342,
+      "lo": 0.9416767690640453,
+      "hi": 0.9844617952458673,
+      "minus_decision": {
+        "point": 0.020977467470644107,
+        "lo": -0.0018305214658941443,
+        "hi": 0.04558956974543114,
+        "boot_p": 0.08,
+        "auroc_a": 0.9660531048344342,
+        "auroc_b": 0.9450756373637901,
+        "status": "inconclusive"
+      },
+      "parse_failures": 0,
+      "tied_share": 0.950207468879668,
+      "distinct_scores": 24,
+      "median_seconds": 4.314134240150452,
+      "dollars_per_1000": 18.848393153526974,
+      "tokens_per_call": {
+        "input_tokens": 10155.792531120333,
+        "output_tokens": 15.632780082987551,
+        "thinking_tokens": 466.3278008298755
+      }
+    },
+    "gemini-4-hydrogen|0shot": {
+      "point": 0.9591452448957904,
+      "lo": 0.9345921314838043,
+      "hi": 0.9794027017866458,
+      "minus_decision": {
+        "point": 0.061842801227122934,
+        "lo": 0.02680264599663389,
+        "hi": 0.09903056982216266,
+        "boot_p": 0.0,
+        "auroc_a": 0.9591452448957904,
+        "auroc_b": 0.8973024436686675,
+        "status": "different"
+      },
+      "parse_failures": 0,
+      "tied_share": 0.9522821576763485,
+      "distinct_scores": 23,
+      "median_seconds": 3.557928681373596,
+      "dollars_per_1000": 6.015681535269711,
+      "tokens_per_call": {
+        "input_tokens": 1351.792531120332,
+        "output_tokens": 16.74688796680498,
+        "thinking_tokens": 514.9854771784233
+      }
+    },
+    "gemini-3.5-flash-lite|8shot": {
+      "point": 0.8335237490743594,
+      "lo": 0.7869712226155736,
+      "hi": 0.8745593054228665,
+      "minus_decision": {
+        "point": -0.11155188828943063,
+        "lo": -0.14698714534966636,
+        "hi": -0.0793340328371054,
+        "boot_p": 0.0,
+        "auroc_a": 0.8335237490743594,
+        "auroc_b": 0.9450756373637901,
+        "status": "different"
+      },
+      "parse_failures": 0,
+      "tied_share": 0.9854771784232366,
+      "distinct_scores": 7,
+      "median_seconds": 2.043130874633789,
+      "dollars_per_1000": 3.080560165975104,
+      "tokens_per_call": {
+        "input_tokens": 10124.792531120333,
+        "output_tokens": 17.24896265560166,
+        "thinking_tokens": 0.0
+      }
+    },
+    "gemini-3.5-flash-lite|0shot": {
+      "point": 0.7561938009097563,
+      "lo": 0.7065564212573792,
+      "hi": 0.8027200212523365,
+      "minus_decision": {
+        "point": -0.14110864275891122,
+        "lo": -0.18836996642149614,
+        "hi": -0.09591181523208264,
+        "boot_p": 0.0,
+        "auroc_a": 0.7561938009097563,
+        "auroc_b": 0.8973024436686675,
+        "status": "different"
+      },
+      "parse_failures": 0,
+      "tied_share": 0.9854771784232366,
+      "distinct_scores": 7,
+      "median_seconds": 0.797389030456543,
+      "dollars_per_1000": 0.43947427385892124,
+      "tokens_per_call": {
+        "input_tokens": 1320.792531120332,
+        "output_tokens": 17.29460580912863,
+        "thinking_tokens": 0.0
+      }
+    },
+    "gemma-4-31b-it|8shot": {
+      "point": 0.7983814662011978,
+      "lo": 0.7406490724956072,
+      "hi": 0.8503715435981564,
+      "minus_decision": {
+        "point": -0.1466941711625923,
+        "lo": -0.19411498916703232,
+        "hi": -0.10342402805355869,
+        "boot_p": 0.0,
+        "auroc_a": 0.7983814662011978,
+        "auroc_b": 0.9450756373637901,
+        "status": "different"
+      },
+      "parse_failures": 0,
+      "tied_share": 0.983402489626556,
+      "distinct_scores": 8,
+      "median_seconds": 34.90843391418457,
+      "dollars_per_1000": 0.0,
+      "tokens_per_call": {
+        "input_tokens": 2643.0,
+        "output_tokens": 17.568464730290458,
+        "thinking_tokens": 777.2738589211618
+      }
+    },
+    "gemma-4-31b-it|0shot": {
+      "point": 0.8001269438273483,
+      "lo": 0.7425723531056281,
+      "hi": 0.8522195873872321,
+      "minus_decision": {
+        "point": -0.09717549984131924,
+        "lo": -0.14536999839241055,
+        "hi": -0.051520996567640746,
+        "boot_p": 0.0,
+        "auroc_a": 0.8001269438273483,
+        "auroc_b": 0.8973024436686675,
+        "status": "different"
+      },
+      "parse_failures": 0,
+      "tied_share": 0.983402489626556,
+      "distinct_scores": 8,
+      "median_seconds": 25.771211862564087,
+      "dollars_per_1000": 0.0,
+      "tokens_per_call": {
+        "input_tokens": 487.0,
+        "output_tokens": 17.641078838174273,
+        "thinking_tokens": 643.9253112033196
+      }
+    }
+  },
+  "primary": {
+    "S1_hydrogen": {
+      "point": 0.020977467470644107,
+      "lo": -0.0018305214658941443,
+      "hi": 0.04558956974543114,
+      "boot_p": 0.08,
+      "auroc_a": 0.9660531048344342,
+      "auroc_b": 0.9450756373637901,
+      "status": "inconclusive"
+    },
+    "S2_flash_lite": {
+      "point": -0.11155188828943063,
+      "lo": -0.14698714534966636,
+      "hi": -0.0793340328371054,
+      "boot_p": 0.0,
+      "auroc_a": 0.8335237490743594,
+      "auroc_b": 0.9450756373637901,
+      "status": "different"
+    },
+    "S3_gemma": {
+      "point": -0.1466941711625923,
+      "lo": -0.19411498916703232,
+      "hi": -0.10342402805355869,
+      "boot_p": 0.0,
+      "auroc_a": 0.7983814662011978,
+      "auroc_b": 0.9450756373637901,
+      "status": "different"
+    }
+  },
+  "holm": {
+    "S2_flash_lite": 0.0,
+    "S3_gemma": 0.0,
+    "S1_hydrogen": 0.08
+  }
+}

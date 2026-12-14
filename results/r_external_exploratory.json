@@ -1,0 +1,12 @@
+{
+ "exploratory_not_preregistered": true,
+ "student_T8_minus_teacher_c2015": {
+  "point": 0.021178883538434,
+  "lo": -0.004905559823229959,
+  "hi": 0.050727253717961475,
+  "boot_p": 0.118,
+  "auroc_a": 0.9567059033351024,
+  "auroc_b": 0.9355270197966684,
+  "status": "inconclusive"
+ }
+}

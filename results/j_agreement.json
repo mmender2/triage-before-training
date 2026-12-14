@@ -1,0 +1,42 @@
+{
+  "threshold": 0.4879483627703913,
+  "J1_all": {
+    "n": 4236,
+    "kappa_expert_expert": 0.831477672393679,
+    "kappa_model_expert": 0.6540885420999218,
+    "diff": -0.17738913029375714,
+    "lo": -0.20786909280513824,
+    "hi": -0.14814513872429005,
+    "status": "different"
+  },
+  "J1_test_only": {
+    "n": 450,
+    "kappa_expert_expert": 0.883169298307725,
+    "kappa_model_expert": 0.7061171177708438,
+    "diff": -0.1770521805368811,
+    "lo": -0.261121130086208,
+    "hi": -0.0987613357598877,
+    "status": "different"
+  },
+  "per_annotator": {
+    "1": {
+      "n": 2922,
+      "kappa_with_other_expert": 0.8523077911104002,
+      "kappa_with_model": 0.6677807847377144
+    },
+    "2": {
+      "n": 4080,
+      "kappa_with_other_expert": 0.8326142644489783,
+      "kappa_with_model": 0.6468229562657084
+    }
+  },
+  "auroc_unanimous": {
+    "n": 3940,
+    "auroc": 0.9444575519015175
+  },
+  "auroc_disputed": {
+    "n": 296,
+    "auroc": 0.6150821188989128,
+    "share_adjudicated_in_file": 1.0
+  }
+}

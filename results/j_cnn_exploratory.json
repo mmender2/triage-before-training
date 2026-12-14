@@ -1,0 +1,6 @@
+{
+ "exploratory_not_preregistered": true,
+ "n": 450,
+ "kappa_expert_expert": 0.883169298307725,
+ "kappa_cnn_expert": 0.839081785673088
+}

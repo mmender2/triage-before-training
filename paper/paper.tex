@@ -1,0 +1,429 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{boxbg}{HTML}{F4F7FA}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage
+  \null
+  \vskip 0.2em%
+  \begin{center}%
+    \let\footnote\thanks
+    {\LARGE \@title \par}%
+    \vskip 0.65em%
+    {\large
+      \lineskip .5em%
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par}%
+    \vskip 0.3em%
+    {\large \@date}%
+  \end{center}%
+  \par
+  \vskip 0.55em}
+\makeatother
+
+\setstretch{1.12}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.05em}
+\emergencystretch=2em
+\renewcommand{\arraystretch}{1.22}
+
+\captionsetup{font=small,labelfont={bf,sf,color=navy},skip=6pt}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy}
+
+\titleformat{\section}{\sffamily\bfseries\large\color{navy}}{\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{navy}}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.15em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.25em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Triage before training}
+\fancyhead[R]{\small\sffamily\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\newtcolorbox{keybox}{
+  enhanced, colback=boxbg, colframe=boxbg, boxrule=0pt, arc=1pt,
+  borderline west={2.5pt}{0pt}{navy},
+  left=10pt, right=8pt, top=2pt, bottom=2pt
+}
+
+\title{\sffamily\bfseries\color{navy} Triage Before Training: A Vision Model Labels ICU Alarms\\ So On-Device Filters Need Few Expert Labels}
+\author{Max Mender\thanks{Independent researcher. \texttt{mmender2@gmail.com}. \texttt{https://github.com/mmender2}.}}
+\date{\color{slate} December 2026}
+
+\input{macros.tex}
+
+\begin{document}
+\fontsize{10.5}{13.4}\selectfont
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent Most ventricular tachycardia (VT) alarms from ICU bedside monitors are false: 87\% of 3{,}861 in a month-long audit at one hospital, and 71\% in a multi-center benchmark. The best filters are supervised networks trained on thousands of expert-labeled alarms. A large vision model is a poor fit for the bedside itself, because of latency, privacy, and regulation. We therefore tested one as a \emph{labeler}.
+
+A zero-decoding vision model, \texttt{gemini-decision-1}, saw each alarm's last 10 seconds of ECG and pulse waveforms as one image, with eight expert-labeled examples in its prompt. It scored all \WPool{} VTaC training alarms for about \$\WCostK{} per 1{,}000. A small CNN trained only on those scores reached AUROC \RStuEight{} on the \WTest{}-alarm test split, against \WCnnFull{} for the same CNN trained on \WPool{} expert labels (difference \ROne{}, 95\% CI \ROneLo{} to \ROneHi{}). Fine-tuned on 250 expert labels, it reached \RFtTwoFifty{}, equivalent to the full-label CNN (\RFtTwoFiftyFull{}). On \XN{} VT alarms from a separate source, the student scored \RStuEightX{} against its teacher's \XDec{}.
+
+The decision model alone scored \WDec{} with eight examples and \YDec{} with none. Three other sets of examples gave \PCOne{}--\PCThree{}, and removing every clinical hint from the prompt changed nothing (\PMin{}). A frontier generative model reached \SHydZero{} with no examples, at 16 to 23 times the cost. A smaller model and an open-weight model scored \SLiteZero{}--\SLiteEight{}. With no labels at all, the decision model also ranked asystole and bradycardia alarms at about 0.92.
+
+The limits are real. As a single rater, the decision model agreed with experts less than experts agree with each other (Cohen's $\kappa$ \JAllME{} against \JAllEE{}), and with all labels purpose-built models remain best. All primary analyses were pre-registered.
+\end{abstract}
+
+\begin{keybox}
+{\sffamily\bfseries\color{navy} Key findings at a glance}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{4pt}
+  \item \textbf{A labeler, not a bedside model.} From eight expert examples, the vision model's labels trained a small on-device CNN to \RStuEight{} AUROC, against \WCnnFull{} with \WPool{} expert labels. With 250 expert labels for fine-tuning, the two were equivalent.
+  \item \textbf{It holds on a second source.} The student scored \RStuEightX{} on 341 external alarms, at least as well as its teacher (\XDec{}).
+  \item \textbf{It is robust.} Three other example sets gave \PCOne{}--\PCThree{}, and clinical hints in the prompt were unnecessary.
+  \item \textbf{Model capability matters.} A frontier model reached \SHydZero{} with no examples. The zero-decoding model came close at a fraction of the cost. A smaller model and an open-weight model fell well short.
+  \item \textbf{The limits.} It is not an expert-level single rater ($\kappa$ \JAllME{} against \JAllEE{} between experts), and a CNN trained on all expert labels is still best.
+\end{itemize}
+\end{keybox}
+
+\section{Introduction}
+
+Bedside monitors in intensive care units raise many arrhythmia alarms, and most are false. In a month-long audit of five adult ICUs at one hospital, 86.8\% of 3{,}861 VT alarms were false positives \citep{drew2014alarm}. In VTaC, a random sample of VT alarms from three hospitals and three monitor vendors, 71\% were \citep{lehman2023vtac}. The share varies with the hospital, the monitor, and its alarm settings. False alarms erode attention to true ones \citep{drew2014alarm}. Among life-threatening arrhythmias, VT is the hardest alarm to verify automatically: noise, motion artifact, and wide-QRS rhythms that are not VT can all look like a run of ventricular beats \citep{clifford2015challenge,lehman2023vtac}. A clinician checks such an alarm by looking at the strip. Is there a run of wide, fast beats in every lead? Does the pulse in the plethysmogram or arterial line keep beating through it \citep{drew2014alarm,aboukhalil2008reducing}?
+
+The strongest automatic filters are supervised networks trained on thousands of expert-labeled alarms \citep{zhou2022contrastive,lehman2023vtac,papastathopoulos2026physics,gu2026csfm}. Those labels are the bottleneck. Each VTaC alarm was reviewed by at least two experts, with adjudication of disagreements \citep{lehman2023vtac}. A hospital with a new monitor, a new unit, or a new alarm type starts with none.
+
+Large vision models can read waveform plots, but they are a poor fit for the bedside. A call takes seconds (a median of \SLiteEightSec{} to \SGemmaEightSec{} s for the generative models in our runs) and needs the network. Patient waveforms would leave the hospital. A cloud model that its provider can update would also complicate regulatory approval. And once labels exist, a small network on the device is more accurate (Section~\ref{sec:alone}). We therefore ask a different question: can a vision model replace the expensive step, expert labeling, and train the small network that does go to the bedside? This is weak supervision \citep{ratner2017snorkel} and distillation \citep{hinton2015distilling}, with a vision model as the label source, as language models have been used to annotate text \citep{gilardi2023chatgpt}.
+
+Our main labeler is a zero-decoding vision model. It answers yes/no questions about an image as probabilities in one forward pass and charges only for input, about \$\WCostK{} per 1{,}000 alarms here. In our earlier, unpublished work on atrial fibrillation from fingertip PPG, such a model only tied a one-line irregularity formula. VT triage has no such shortcut. On the VTaC test split, 39 hand-built signal features trained on every label reach AUROC \WDspFull{}, against \WCnnFull{} for a CNN trained on the same alarms (Section~\ref{sec:alone}).
+
+Our contributions, all pre-registered and run once on held-out data:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \textbf{The pipeline.} With eight examples, the decision model's labels train a small CNN to about 0.02 AUROC below one trained on \WPool{} expert labels. Adding 250 expert labels closes the gap.
+  \item \textbf{The labeler.} We measure it alone, with and without examples, under three other example sets and two other prompts. We set it against three other vision models and against published methods.
+  \item \textbf{Reach and limits.} We test it on an external source and on four other alarm types. We measure its agreement with individual experts, and describe the true alarms it misses.
+\end{enumerate}
+
+\section{Related work}
+
+The PhysioNet/CinC 2015 Challenge set the task of suppressing false alarms for five life-threatening arrhythmias \citep{clifford2015challenge}. Its best entries combined beat detection on several channels with rules or small classifiers. Earlier work showed that the arterial pressure waveform can veto false ECG alarms \citep{aboukhalil2008reducing}. Later work used supervised and contrastive deep learning on the raw waveforms \citep{zhou2022contrastive}. VTaC \citep{lehman2023vtac,lehman2026vtacdata} added 5{,}037 adjudicated VT alarms from three hospitals and three monitor vendors, with an official split and benchmarks, and it is our main data. Recent work raised the real-time state of the art with physics-informed multi-task training \citep{papastathopoulos2026physics} and with foundation models pre-trained on large physiological corpora. CSFM, pre-trained on data from 1.7 million individuals \citep{gu2026csfm}, reached AUROC 0.967 as tabulated in \citep{papastathopoulos2026physics}. QualityFM reported 0.910 with lead II and PPG inputs \citep{guo2025qualityfm}.
+
+Programmatic labels can stand in for hand labels when a downstream model is trained on them \citep{ratner2017snorkel}, and a student network can learn from a teacher's soft outputs \citep{hinton2015distilling}. Language models now annotate text as well as or better than crowd workers on several tasks \citep{gilardi2023chatgpt}. Multimodal language models have been evaluated as image classifiers, and the composition of a batch affects their answers \citep{kisel2026mllm}. Batched LLM judges also shift their verdicts with the other items in the batch \citep{xie2026judged}. Our 21 answers act like the concept layer of a concept bottleneck model \citep{koh2020cbm}. Here the concepts come from a frozen model with no concept labels.
+
+\section{Data}
+
+\paragraph{VTaC.} VTaC v1.1 (PhysioNet, CC BY-SA 4.0) holds 5{,}037 VT alarms, each labeled true or false by at least two experts, 28.6\% of them true \citep{lehman2023vtac,lehman2026vtacdata,pollard2026physionet}. The official split, by record, has 4{,}060 training, 495 validation, and \WTest{} test alarms. The test split has \WTestTrue{} true alarms from \WTestRecords{} records. Each recording has at least two ECG leads and, for most alarms, a plethysmogram (PLETH), an arterial blood pressure (ABP) waveform, or both, at 250 Hz.
+
+We used the benchmark's real-time setting: only the 10 seconds before alarm onset. We downloaded only the seconds around onset from each recording. Two separate downloads, of 10 s and 30 s, agree sample for sample where they overlap. True alarms show a run faster than 100 beats per minute in the last 10 s far more often than 20 s earlier, which confirms the onset position.
+
+\paragraph{External set.} The public training set of the PhysioNet/CinC 2015 Challenge \citep{clifford2015challenge} has \XN{} VT alarms, \XTrue{} of them true, and 409 alarms of four other types. Among the annotated VT alarm databases on PhysioNet that the VTaC authors compared, it is the only other open one with pulse-oximeter waveforms; the annotated MIMIC II alarms have none \citep{lehman2023vtac}. The alarm fires at 300 seconds. We used the same 10-second window and dropped the respiration channel, which VTaC lacks. Patient overlap between the two databases cannot be checked.
+
+\paragraph{Images.} Each alarm became one image (Figure~\ref{fig:examples}). Every recorded channel is drawn in its own row over the 10 seconds before onset, with grid lines every 0.2 s. ECG leads are band-passed 0.5--40 Hz for display, and each row is scaled to its own 0.5--99.5 percentile range.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig1_examples.png}
+  \caption{Two training-split alarms exactly as the models see them. \textbf{A}, true VT: a run of wide, fast complexes in all three leads. \textbf{B}, false alarm: noise and baseline jumps in every lead, while the plethysmogram keeps a pulse.}
+  \label{fig:examples}
+\end{figure}
+
+\section{Methods}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_pipeline.png}
+  \caption{The pipeline we evaluate. The vision model labels alarms offline. Only the small CNN runs at the bedside.}
+  \label{fig:pipeline}
+\end{figure}
+
+\paragraph{The decision model.} Each call to \texttt{gemini-decision-1} carried a short task description (Appendix~\ref{app:prompt}) and one target alarm at high image resolution. In the 8-shot setting it also carried eight labeled calibration alarms from the training split (four true, four false, each with a PLETH channel); in the 0-shot setting it carried none. The call returned a probability for 21 yes/no questions: one direct question (``is this a true VT alarm?'') and 20 descriptive ones about QRS width, rate, noise, lead agreement, pacing, and the pulse channels. A call costs about \WTokens{} input tokens (\$\WCostK{} per 1{,}000 alarms) at 8-shot and \YTokens{} (\$\YCostK{}) at 0-shot.
+
+We scored one alarm per call. In companion experiments, batched scores moved away from their batch neighbors. When positives arrived together, as alarms do from one patient, AUROC fell from \UPpgSingle{} with one item per call to \UPpgBursty{} on PPG, and from \UFmSingle{} to \UFmBursty{} on clothing images.
+
+\paragraph{Students (the pipeline).} The decision model's direct probability for each of the \WPool{} training-pool alarms became a soft label. These alarms exclude the eight calibration alarms. A five-block 1-D CNN with \CnnParams{} parameters (under 0.4 MB of 32-bit weights), on two ECG leads, PLETH, and ABP, was trained on those labels with binary cross-entropy (AdamW, learning rate $10^{-3}$, three seeds, probabilities averaged). Early stopping used a 15\% internal split scored against the same soft labels, so no expert label is fitted. We trained students of the 8-shot and of the 0-shot decision model. Each 8-shot student was then fine-tuned (learning rate $10^{-4}$) on 100 or 250 expert labels, five random draws each.
+
+\paragraph{Baselines.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{CNN on expert labels.} The same CNN trained on 50, 100, 250, 1{,}000, or all \WPool{} expert labels, with five stratified nested draws below the full pool. Single runs at full labels scored \WCnnSeedMin{}--\WCnnSeedMax{} AUROC on test, at the level of the best published models.
+  \item \textbf{Signal features.} XGBoost on 39 hand-built features: rates, noise, QRS-width proxies, pulse presence and rate, and cross-channel agreement.
+  \item \textbf{Decision model + logistic regression.} Logistic regression on the decision model's 21 answers, at the same label budgets.
+\end{itemize}
+
+\paragraph{Other vision models.} \texttt{gemini-4-hydrogen} (a frontier generative model), \texttt{gemini-3.5-flash-lite}, and the open-weight \texttt{gemma-4-31b-it} received the same images, task text, and examples. Each answered with a JSON probability at temperature 0. Gemini models encoded each image in about 1{,}090 tokens, similar to the decision model; Gemma uses a fixed 262 tokens per image.
+
+\paragraph{Other alarm types.} For asystole, extreme bradycardia, extreme tachycardia, and ventricular fibrillation or flutter in the 2015 set, the decision model ran 0-shot with a type-specific task text that gives the Challenge definition and common false-alarm causes. The baseline was XGBoost on the signal features, cross-validated within each type, so it trained on about 80\% of that type's labels.
+
+\paragraph{Statistics and pre-registration.} Every analysis plan was committed before any computation touched the data it evaluates (Appendix~\ref{app:prereg}). Intervals come from a 2{,}000-draw bootstrap that resamples records, with seed 0. A difference is called \emph{equivalent} when its 95\% CI lies within $\pm 0.03$ AUROC, and \emph{different} when the CI excludes zero and the bootstrap $p<0.05$. Anything else is \emph{inconclusive}. Holm's correction applies within each family of primary endpoints. A pilot on the validation split chose high image resolution. The prompt, the examples, and the 21 questions were written before the pilot and not changed. Operating thresholds were chosen on validation only.
+
+\section{Results}
+
+\subsection{The pipeline: a CNN taught by the decision model}
+\label{sec:pipeline}
+
+\begin{table}[H]
+\centering
+\small
+\caption{CNNs trained on the decision model's labels. AUROC with 95\% CIs. The Challenge score, $(TP+TN)/(TP+TN+FP+5\,FN)$, uses thresholds chosen on validation.}
+\label{tab:pipeline}
+\begin{tabular}{lcccc}
+\toprule
+Model & Expert labels & VTaC test & 2015 external & Challenge score \\
+\midrule
+Student of the 8-shot decision model & 8 (prompt) & \RStuEight{} (\RStuEightLo{}--\RStuEightHi{}) & \RStuEightX{} & \RStuEightScore{} \\
+Student of the 0-shot decision model & 0 & \RStuZero{} (\RStuZeroLo{}--\RStuZeroHi{}) & \RStuZeroX{} & \RStuZeroScore{} \\
+8-shot student, fine-tuned & 100 + 8 & \RFtHundred{} & -- & -- \\
+8-shot student, fine-tuned & 250 + 8 & \RFtTwoFifty{} & -- & -- \\
+\midrule
+Decision model alone, 8-shot (the teacher) & 8 (prompt) & \WDec{} & \XDec{} & \WOpDecScore{} \\
+CNN on expert labels & \WPool{} & \WCnnFull{} & \XCnn{} & \WOpCnnScore{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A CNN trained only on the 8-shot decision model's labels scored \RStuEight{} on the VTaC test split (Table~\ref{tab:pipeline}). The same CNN trained on \WPool{} expert labels scored \WCnnFull{}, and the pre-registered difference was \ROne{} (\ROneLo{} to \ROneHi{}, \ROneHolm{}, \ROneStatus{}). The student matched its teacher (\RThree{}, \RThreeStatus{}). It matched a CNN trained on 1{,}000 expert labels (\RStuCnnThousand{}, \RStuCnnThousandStatus{}) and beat one trained on 250 by \RStuCnnTwoFifty{}. The student of the 0-shot decision model, which used no expert label of any kind, scored \RStuZero{} (\RTwo{} against the expert CNN).
+
+Fine-tuning closes the gap. With 100 expert labels, the 8-shot student reached \RFtHundred{}, against \WCnnHundred{} for a CNN trained from scratch on the same 100 (\RFtHundredScratch{}). With 250, it reached \RFtTwoFifty{}: equivalent to the CNN trained on all \WPool{} labels within our $\pm 0.03$ margin, though still slightly below it (\RFtTwoFiftyFull{}, \RFtTwoFiftyFullLo{} to \RFtTwoFiftyFullHi{}). On the external alarms, the 8-shot student scored \RStuEightX{}, close to the expert-label CNN (\XCnn{}). Its teacher scored \XDec{}. In an exploratory comparison that was not pre-registered, the difference was \RExtDiff{} (\RExtDiffLo{} to \RExtDiffHi{}, \RExtDiffStatus{}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/fig3_scaling.png}
+  \caption{VTaC test AUROC against the number of expert-labeled alarms fitted. Values below the full pool are means over five subset draws. The green line is the CNN pre-trained on the 8-shot decision model's labels: at 8 with no fine-tuning, then fine-tuned on 100 and 250 expert labels. Horizontal lines are models used alone.}
+  \label{fig:scaling}
+\end{figure}
+
+\subsection{The decision model alone}
+\label{sec:alone}
+
+\begin{table}[H]
+\centering
+\small
+\caption{VTaC test split (\WTest{} alarms). Thresholds for the Challenge score, TPR, and TNR maximize the validation Challenge score. The published rows come from the cited papers on the same split, for reference. They are not paired comparisons, and QualityFM used different inputs. A dash means not reported.}
+\label{tab:main}
+\begin{tabular}{lrcccc}
+\toprule
+Model & Labels used & AUROC & Challenge score & TPR & TNR \\
+\midrule
+Decision model (0-shot) & 0 & \YDec{} & \YOpScore{} & \YOpTpr{} & \YOpTnr{} \\
+Decision model (8-shot) & 8 (in prompt) & \WDec{} & \WOpDecScore{} & \WOpDecTpr{} & \WOpDecTnr{} \\
+Signal features (XGBoost) & \WPool{} & \WDspFull{} & \WOpDspScore{} & \WOpDspTpr{} & \WOpDspTnr{} \\
+Decision model + logistic regression & \WPool{} + 8 & \WAnsFull{} & \WOpAnsScore{} & \WOpAnsTpr{} & \WOpAnsTnr{} \\
+Decision model + signal features & \WPool{} + 8 & \WAnsDspFull{} & \WOpAnsDspScore{} & \WOpAnsDspTpr{} & \WOpAnsDspTnr{} \\
+CNN & \WPool{} & \WCnnFull{} & \WOpCnnScore{} & \WOpCnnTpr{} & \WOpCnnTnr{} \\
+CNN + decision model & \WPool{} + 8 & \WComboFull{} & \WOpComboScore{} & \WOpComboTpr{} & \WOpComboTnr{} \\
+\midrule
+\multicolumn{6}{l}{\emph{Published on the same split, newest first}} \\
+CSFM foundation model, 2026 \citep{gu2026csfm} & -- & 0.967 & -- & -- & -- \\
+Physics-informed SE-ResNet, 2026 \citep{papastathopoulos2026physics} & 4{,}060 & 0.961 & 85.1 & 0.96 & -- \\
+QualityFM, lead II + PPG, 2025 \citep{guo2025qualityfm} & 4{,}060 & 0.910 & -- & -- & -- \\
+FCN, VTaC benchmark, 2023 \citep{lehman2023vtac} & 4{,}060 & 0.949 & 80.1 & 0.92 & 0.86 \\
+CNN, VTaC benchmark, 2023 \citep{lehman2023vtac} & 4{,}060 & 0.936 & 76.2 & 0.93 & 0.78 \\
+Classic rule-based (2015 Challenge winner) \citep{lehman2023vtac} & -- & -- & 67.3 & 0.94 & 0.63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With eight examples and nothing fitted, the decision model's direct answer scored \WDec{} (Table~\ref{tab:main}). With none, it scored \YDec{}; the examples were worth \YOne{} (\YOneLo{} to \YOneHi{}). Against signal features trained on all \WPool{} labels, the pre-registered difference was \WOne{} (\WOneLo{} to \WOneHi{}, \WOneP{}, \WOneStatus{}). On the external set the same comparison was \XTwo{} (\XTwoLo{} to \XTwoHi{}, \XTwoStatus{}).
+
+A CNN on expert labels needed about 1{,}000 labels to match the 8-shot decision model (difference \WDecCnnThousand{}, \WDecCnnThousandStatus{}) and surpassed it with all of them (\WCnnFull{}). With 100 labels, logistic regression on the decision model's answers beat the CNN by \WTwo{} (\WTwoLo{} to \WTwoHi{}). Averaging the decision model into the full-label CNN added nothing (\WThree{}). The best published models trained on all labels score higher (0.961--0.967); used alone, the decision model does not reach them.
+
+\subsection{Other vision models}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Other vision models on the VTaC test split, with the same images, task text, and examples. AUROC with 95\% CIs. Differences are against the decision model with the same number of examples. Cost is in dollars per 1{,}000 alarms.}
+\label{tab:models}
+\begin{tabular}{lcccc}
+\toprule
+Model & 8-shot & 0-shot & 8-shot difference & Cost (8 / 0) \\
+\midrule
+Decision model (zero-decoding) & \WDec{} & \YDec{} & -- & \WCostK{} / \YCostK{} \\
+Gemini 4 Hydrogen (frontier) & \SHydEight{} (\SHydEightLo{}--\SHydEightHi{}) & \SHydZero{} (\SHydZeroLo{}--\SHydZeroHi{}) & \SHydEightDiff{}, \SHydEightDiffStatus{} & \SHydEightCost{} / \SHydZeroCost{} \\
+Gemini 3.5 Flash-Lite & \SLiteEight{} (\SLiteEightLo{}--\SLiteEightHi{}) & \SLiteZero{} & \SLiteEightDiff{}, \SLiteEightDiffStatus{} & \SLiteEightCost{} / \SLiteZeroCost{} \\
+Gemma 4 31B (open weights) & \SGemmaEight{} (\SGemmaEightLo{}--\SGemmaEightHi{}) & \SGemmaZero{} & \SGemmaEightDiff{}, \SGemmaEightDiffStatus{} & no listed price \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The result does not depend on one model (Table~\ref{tab:models}). The frontier generative model, Hydrogen, scored \SHydZero{} with no examples, close to the best published supervised models, and \SHydEight{} with eight. Against the decision model at 8-shot, it was ahead by \SHydEightDiff{} (\SHydEightDiffLo{} to \SHydEightDiffHi{}, \SOneHolm{}, \SHydEightDiffStatus{}). At 0-shot its lead was \SHydZeroDiff{} (\SHydZeroDiffStatus{}). It cost about 16 times as much per alarm at 8-shot and 23 times at 0-shot. Its scores also took only \SHydEightDistinct{} distinct values, which makes thresholds coarse.
+
+A smaller model (Flash-Lite) and the open-weight Gemma 4 scored \SLiteZero{}--\SLiteEight{}, well below the decision model. Gemma's fixed, low image resolution may contribute. As a labeler, the decision model offers most of the frontier model's accuracy at a fraction of its cost.
+
+\subsection{Robustness to the examples and the wording}
+
+\begin{table}[H]
+\centering
+\small
+\caption{The 8-shot decision model under other examples and other wording (VTaC test AUROC). Differences are against the original 8-shot run (\WDec{}).}
+\label{tab:robust}
+\begin{tabular}{lcc}
+\toprule
+Variant & AUROC & Difference \\
+\midrule
+Three other random sets of 8 examples & \PCOne{}, \PCTwo{}, \PCThree{} & \PCOneDiff{}, \PCTwoDiff{}, \PCThreeDiff{} (all \PCOneDiffStatus{}) \\
+Paraphrased task text & \PPara{} & \PParaDiff{} (\PParaDiffLo{} to \PParaDiffHi{}, \PParaHolm{}) \\
+No clinical hints (image description only) & \PMin{} & \PMinDiff{} (\PMinDiffStatus{}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three other random sets of eight examples scored within 0.01 of the original, all equivalent; the standard deviation across the four sets was \PSd{} (Table~\ref{tab:robust}). Removing the definition of VT, the list of false-alarm causes, and the pulse hint changed nothing: the examples, not the clinical text, carry the task. A paraphrase of the task text cost \PParaDiff{}, which is not significant after Holm's correction.
+
+\subsection{Other alarm types, with no labels}
+
+\begin{table}[H]
+\centering
+\small
+\caption{The 0-shot decision model on the other alarm types of the 2015 set, against signal features cross-validated within each type (about 80\% of labels). AUROC with 95\% CIs.}
+\label{tab:types}
+\begin{tabular}{lcccc}
+\toprule
+Alarm type & Alarms (true) & Decision model, 0 labels & Signal features, CV & Difference \\
+\midrule
+Asystole & \TAsysN{} (\TAsysTrue{}) & \TAsysDec{} (\TAsysDecLo{}--\TAsysDecHi{}) & \TAsysXgb{} & \TAsysDiff{}, \TAsysDiffStatus{} \\
+Extreme bradycardia & \TBradyN{} (\TBradyTrue{}) & \TBradyDec{} (\TBradyDecLo{}--\TBradyDecHi{}) & \TBradyXgb{} & \TBradyDiff{}, \TBradyDiffStatus{} \\
+Extreme tachycardia & \TTachyN{} (\TTachyTrue{}) & \TTachyDec{} (\TTachyDecLo{}--\TTachyDecHi{}) & \TTachyXgb{} & \TTachyDiff{}, \TTachyDiffStatus{} \\
+VF or flutter & \TVFN{} (\TVFTrue{}) & \TVFDec{} (\TVFDecLo{}--\TVFDecHi{}) & \TVFXgb{} & \TVFDiff{}, \TVFDiffStatus{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With no labels and only a type-specific task text, the decision model ranked asystole and extreme bradycardia alarms at \TAsysDec{} and \TBradyDec{} (Table~\ref{tab:types}). Signal features cross-validated on about 80\% of each type's labels scored in the same range. Neither pre-registered difference was significant (\TOneHolm{}). The model was weaker on extreme tachycardia and VF, where the minority classes are tiny (9 false and 6 true alarms) and every interval is wide.
+
+\subsection{Against published methods}
+
+The best published method on this benchmark, a physics-informed SE-ResNet \citep{papastathopoulos2026physics}, reports Challenge scores with 5\%, 10\%, 20\%, and 50\% of the training labels: \ZPIFive{}, \ZPITen{}, \ZPITwenty{}, and \ZPIFifty{}. We compared on the same split and protocol, without paired predictions. Against those four scores, the 8-shot decision model alone (\ZDecEight{}, \ZDecEightLo{}--\ZDecEightHi{}) was \ZDecEightVsFive{}, \ZDecEightVsTen{}, \ZDecEightVsTwenty{}, and \ZDecEightVsFifty{}, respectively. Its student scored \RStuEightScore{} (\RStuEightScoreLo{}--\RStuEightScoreHi{}). Our own CNN on expert labels was itself comparable to or higher than the published scores at every fraction, so part of these gaps may reflect differences in evaluation.
+
+Against QualityFM \citep{guo2025qualityfm}, we rebuilt its stated inputs: lead II and PPG over 30 s. Under those inputs the 8-shot decision model scored \ZBDecEight{} (\ZBDecEightLo{}--\ZBDecEightHi{}), \ZBDecEightRead{} to QualityFM's \ZQFLarge{}. Our ResNet-18 did not reproduce QualityFM's own ResNet-18 baseline (\ZBResnet{} against \ZQFResnet{}), and parts of its setup are unstated. We therefore make no claim against QualityFM.
+
+\subsection{Where it falls short}
+\label{sec:limits}
+
+\paragraph{Agreement with individual experts.} VTaC publishes each expert's first-round label. On \JAllN{} alarms with two first-round labels, two experts agreed at $\kappa$ \JAllEE{}. The decision model, thresholded on validation, agreed with an expert at $\kappa$ \JAllME{}, a difference of \JAllDiff{} (\JAllDiffLo{} to \JAllDiffHi{}, \JAllDiffStatus{}). The test split alone gave \JTestEE{} against \JTestME{}. In an exploratory comparison, the CNN trained on expert labels reached $\kappa$ \JCnnME{} against \JCnnEE{} between experts. The decision model ranked alarms the two experts agreed on at \JUnan{} AUROC, but alarms they disputed at only \JDisp{} ($n=\JDispN{}$). It is not an expert-level rater. Its value is as a labeler whose errors a trained network can partly absorb.
+
+\paragraph{Missed true alarms.} At the highest threshold that kept validation sensitivity at or above 95\%, the 8-shot decision model missed \HMissed{} of \HTrue{} true test alarms. It also silenced \WOpDecSupp{} of false alarms (\WOpDecSuppLo{}--\WOpDecSuppHi{}). In both misses, its own answers described noise and a continuing pulse, with no wide-QRS run (Figure~\ref{fig:errors}). The false alarms it scored highest showed wide QRS complexes throughout, or short wide runs with the pulse continuing: the wide-QRS rhythms that are not VT, which the task text warns about.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig4_errors.png}
+  \caption{Errors of the 8-shot decision model on the VTaC test split. \textbf{A}--\textbf{B}: the only two true VT alarms below the 95\%-sensitivity threshold. \textbf{C}--\textbf{F}: the four highest-scoring false alarms.}
+  \label{fig:errors}
+\end{figure}
+
+\paragraph{Choosing which alarms experts label.} We also let the decision model choose which alarms get expert labels. Choosing the alarms it was least sure about hurt: a CNN trained on 250 such alarms scored \NUncTwoFifty{}, against \NRandTwoFifty{} for random alarms (\NOne{}, \NOneStatus{}). Spreading the choice across its score range helped only at 100 labels (\NStratHundred{} against \NRandHundred{}). Pre-training on the decision model's labels (Section~\ref{sec:pipeline}) mattered far more than which alarms were labeled.
+
+\subsection{What the decision model's answers say}
+
+The descriptive answers follow clinical reasoning. On the VTaC test split, the most informative questions, by oriented AUROC, were:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item ``\WQC{}?'', \WQCAuroc{}, with yes pointing to \WQCDir{};
+  \item ``\WQD{}?'', \WQDAuroc{} (\WQDDir{});
+  \item ``\WQE{}?'', \WQEAuroc{} (\WQEDir{});
+  \item ``\WQF{}?'', \WQFAuroc{} (\WQFDir{});
+  \item ``\WQH{}?'', \WQHAuroc{} (\WQHDir{}).
+\end{itemize}
+The last is the plethysmogram check clinicians use. A label can therefore carry a reason, such as ``ECG dominated by noise; pulse continued regularly,'' which helps when experts audit the machine labels.
+
+\section{Discussion}
+
+The results support a concrete recipe for a site with no labeled alarms:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item Label eight alarms by hand.
+  \item Let a capable vision model score every alarm offline, for about a dollar per thousand.
+  \item Train a small network on those scores.
+  \item If possible, fine-tune it on a few hundred expert labels.
+\end{enumerate}
+The resulting filter runs on the device, deterministically, with no network call. On this benchmark it lands about 0.02 AUROC below a network trained on four thousand expert labels without fine-tuning, and equivalent to it with 250.
+
+The vision model never sits at the bedside. Its role is to replace the expensive step, which is also where its weaknesses matter least. A teacher with $\kappa$ \JAllME{} against experts produced a student that matched it on VTaC and scored somewhat higher on the external source; that difference is exploratory and inconclusive. Training on many soft labels may average out some of the teacher's noise, but we did not test this.
+
+Which labeler? The frontier model was the most accurate and needed no examples, but it cost 16 to 23 times as much and gave coarse scores. The zero-decoding model came within an inconclusive margin of it at 8-shot, cheaply enough to label large archives. Smaller and open-weight models were not good enough here.
+
+Why did this work for VT and not for atrial fibrillation on PPG? AF on PPG has a one-number shortcut, beat-interval irregularity. VT triage has none: the evidence is visual, in QRS morphology, agreement across leads, and whether the pulse continues. The 39 hand-built features trailed the decision model on both sources.
+
+Thresholds remain a weak point. Rankings held on the external source, but every model's sensitivity at a VTaC-chosen threshold fell there. A deployment would set its threshold on local data.
+
+\section{Limitations}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{One benchmark family.} VT results come from VTaC and the 2015 Challenge. Other alarm types were tested only at 0-shot, on small sets.
+  \item \textbf{Older external data.} The external set was recorded on 2015-era monitors. No newer public set of expert-labeled VT alarms with pulse waveforms exists. A larger single-center set from UCSF is not public \citep{lehman2023vtac}.
+  \item \textbf{Few-shot, not label-free.} The main labeler saw eight expert labels. The 0-shot labeler and its student are the label-free results.
+  \item \textbf{Not an expert-level rater.} Agreement with experts is clearly below inter-expert agreement, and performance on disputed alarms is near chance.
+  \item \textbf{Unpaired comparisons with published work.} Published numbers come from papers that did not release predictions, so comparisons with them are not paired. We could not reproduce QualityFM's baseline under its stated inputs.
+  \item \textbf{Researcher choices.} We wrote the 21 questions and chose high resolution on validation. No clinician reviewed the questions, the prompts, or the model's explanations. Every model scored higher on test than on validation.
+  \item \textbf{Proprietary models.} The decision model and Hydrogen are proprietary and versioned by their provider, and their answers may change between versions. We cannot rule out that their training data included PhysioNet waveforms or label files. Our images are newly rendered and the labels sit in separate files, so memorized image--label pairs are unlikely, but they are not excluded.
+  \item \textbf{Not validated for clinical use.} Nothing here is validated for clinical use. Suppressing a true VT alarm can harm a patient.
+\end{itemize}
+
+\section{Data, code, and cost}
+
+VTaC v1.1 \citep{lehman2026vtacdata} and the 2015 Challenge data \citep{clifford2015challenge} are open on PhysioNet \citep{pollard2026physionet}. Code, saved results, and the sources of this paper are at \url{https://github.com/mmender2/triage-before-training}. Every number in the paper is generated from the saved results by \texttt{src/macros.py}, and \texttt{make paper} rebuilds it without model calls or data downloads. \texttt{src/verify\_vt.py} recomputes the headline numbers with separate code and runs data-integrity checks. Decision-model calls cost \$\CostDecisionAll{} in total, and the other vision models \$\CostS{}, for \$\CostAllSix{} overall.
+
+\appendix
+
+\section{Pre-registration log}
+\label{app:prereg}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Commit & Content \\
+\midrule
+\texttt{263e785} & Validation pilot (resolution choice). No test computation. \\
+\texttt{604db88} & W: decision model, label budgets, CNN and signal-feature baselines. \\
+\texttt{fb5515d} & X: external test on the 2015 VT alarms. \\
+\texttt{df45fc1} & Y: zero prompt examples. \\
+\texttt{0e49222} & Z: comparisons with published methods. \\
+\texttt{5b4097c} & S: other vision models; T: other alarm types. \\
+\texttt{301cfdc} & R: CNNs taught by the decision model, and fine-tuning. \\
+\texttt{cb9941c} & P: robustness; J: expert agreement; H: missed alarms; N: label selection. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The commits are in the development repository, where each plan was committed before any computation on the data it evaluates. Each plan's results are in a later commit. The full text of every plan, with its commit time, is in \texttt{PREREGISTRATION.md} in the public repository.
+
+\section{Prompt and questions}
+\label{app:prompt}
+
+\noindent The VT task description:
+
+\begin{quote}\small
+\input{prompt.tex}
+\end{quote}
+
+\noindent Each calibration alarm was introduced as ``CALIBRATION \#$k$: TRUE VT ALARM.'' or ``... FALSE ALARM.'' The target followed as ``TARGET ALARM:''. Each question was prefixed with ``Look only at the TARGET ALARM.'' The other models received the direct question and the instruction to reply with a JSON probability. The type-specific texts for the other alarm types are in \texttt{src/t\_types.py}.
+
+{\small
+\input{questions.tex}
+}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
