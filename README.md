@@ -54,7 +54,27 @@ data/       downloaded by the fetch scripts; not committed
 | `r_distill.py` | R: CNNs taught by the decision model (the pipeline) |
 | `p_sensitivity.py`, `j_agreement.py`, `h_misses.py`, `n_active.py` | robustness, expert agreement, missed alarms, label selection |
 | `verify_vt.py` | 47 independent re-checks of the headline numbers and the data |
+| `score_alarms.py` | run the student CNN on your own alarms |
 | `macros.py`, `make_figures.py` | every number and figure in the paper |
+
+## Run the filter on your own alarms
+
+`src/score_alarms.py` runs the student CNN, trained only on the vision model's labels, on your own alarms. It runs locally on CPU and needs no API key or internet, and no data leaves your machine.
+
+1. Save one `.npz` per alarm with three arrays:
+   - `x`: shape (samples, channels), covering at least the 10 s before onset;
+   - `names`: the channel names, for example `II`, `V`, `PLETH`, `ABP`;
+   - `fs`: the sampling rate in Hz.
+2. Optionally, add a `labels.csv` with columns `alarm_id,label`.
+3. Run:
+
+```bash
+python src/score_alarms.py --alarms my_alarms/ --labels labels.csv --out vt_scores/
+```
+
+You get a score per alarm, and keep/suppress decisions at two operating points frozen on VTaC validation (`results/student_thresholds.json`). With labels, you also get AUROC, sensitivity, and the share of false alarms suppressed.
+
+Scoring the VTaC test alarms this way reproduces the paper's AUROC (0.951) exactly. At the operating point frozen for 95% sensitivity, it caught 135 of 137 true VT alarms on VTaC test and suppressed 70% of false alarms (exploratory).
 
 ## Reproduce the paper
 

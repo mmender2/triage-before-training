@@ -1,0 +1,17 @@
+{
+  "note": "Student CNN (8-shot teacher) operating points, chosen on VTaC validation. The VTaC test results are exploratory.",
+  "threshold_max_challenge_score": 0.36206960678100586,
+  "threshold_val_sensitivity_95": 0.29623904824256897,
+  "vtac_test_at_max_challenge_score": {
+    "sensitivity": 0.9562043795620438,
+    "specificity_false_alarms_suppressed": 0.8202898550724638,
+    "challenge_score": 81.81818181818181,
+    "true_alarms_missed": 6
+  },
+  "vtac_test_at_val_sensitivity_95": {
+    "sensitivity": 0.9854014598540146,
+    "specificity_false_alarms_suppressed": 0.7014492753623188,
+    "challenge_score": 76.93877551020408,
+    "true_alarms_missed": 2
+  }
+}
