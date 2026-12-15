@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Triage Before Training: A Vision Model Labels ICU Alarms So On-Device Filters Need Few Expert Labels"
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/mmender2/triage-before-training"
+authors:
+  - family-names: Mender
+    given-names: Max
+    email: mmender2@gmail.com
+abstract: >-
+  Code, results, and paper for a pre-registered study on ICU ventricular tachycardia (VT) alarms (VTaC, PhysioNet).
+  A vision model, shown eight expert-labeled example alarms, labeled all 4,052 training alarms for about $1 per 1,000.
+  A small CNN trained only on those labels reached AUROC 0.951 on the 482-alarm test split, against 0.972 for the same
+  CNN trained on 4,052 expert labels, and 0.957 after fine-tuning on 250 expert labels. Not validated for clinical use.
+keywords:
+  - ICU alarms
+  - ventricular tachycardia
+  - false alarm reduction
+  - vision-language models
+  - weak supervision
+  - knowledge distillation
+  - PhysioNet
+  - VTaC
