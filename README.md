@@ -1,5 +1,7 @@
 # Triage Before Training
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25218303.svg)](https://doi.org/10.5281/zenodo.25218303)
+
 This repository holds the code, results, and paper for **Triage Before Training: A Vision Model Labels ICU Alarms So On-Device Filters Need Few Expert Labels** (Max Mender, 2026). The paper is [`paper/paper.pdf`](paper/paper.pdf).
 
 Most ventricular tachycardia (VT) alarms from ICU bedside monitors are false. Filters that suppress them work well, but they need thousands of expert-labeled alarms. We use a vision model as a **labeler**:
@@ -118,6 +120,8 @@ No waveforms are stored here; they are downloaded from PhysioNet. `results/u_bur
   title  = {Triage Before Training: A Vision Model Labels {ICU} Alarms So On-Device Filters Need Few Expert Labels},
   author = {Mender, Max},
   year   = {2026},
+  doi    = {10.5281/zenodo.25218303},
+  url    = {https://doi.org/10.5281/zenodo.25218303},
   note   = {https://github.com/mmender2/triage-before-training}
 }
 ```

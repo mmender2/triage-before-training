@@ -3,6 +3,7 @@ message: "If you use this work, please cite it as below."
 type: software
 title: "Triage Before Training: A Vision Model Labels ICU Alarms So On-Device Filters Need Few Expert Labels"
 version: 1.0.0
+doi: 10.5281/zenodo.25218303
 date-released: 2026-12-14
 license: MIT
 repository-code: "https://github.com/mmender2/triage-before-training"
